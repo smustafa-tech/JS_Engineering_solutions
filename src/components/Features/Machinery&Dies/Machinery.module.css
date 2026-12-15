@@ -1,0 +1,107 @@
+.background {
+  min-height: 100vh;
+  background: #f4f7f3;
+}
+
+.pageHero {
+  min-height: 330px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, rgba(16,43,48,.96), rgba(22,78,74,.82)), url("../../../../general_assets/11.jpeg") center 42% / cover;
+}
+
+.heroContent {
+  max-width: 1280px;
+  width: 100%;
+  margin: auto;
+  padding: 3.5rem 1.25rem;
+  color: #fff;
+}
+
+.heroContent span,
+.sectionHeading span {
+  color: #d99843;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.heroContent h1 {
+  margin: .55rem 0 .8rem;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+}
+
+.heroContent p {
+  max-width: 700px;
+  color: #d7ece6;
+  line-height: 1.7;
+}
+
+.gallerySection {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 4rem 1.25rem 2.5rem;
+}
+
+.sectionHeading {
+  margin-bottom: 1.75rem;
+}
+
+.sectionHeading h2 {
+  margin-top: .5rem;
+  color: #172033;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.machineCard {
+  overflow: hidden;
+  border: 1px solid #cfe1d8;
+  border-radius: 14px;
+  background: #f8fbf8;
+  box-shadow: 0 10px 24px rgba(15,23,42,.06);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.machineCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(15,118,110,.12);
+}
+
+.machineImage {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  padding: .5rem;
+  background: #e8f2ed;
+  transition: background-color .25s ease, transform .35s ease;
+}
+
+.machineCard:hover .machineImage {
+  background: #e1eee7;
+  transform: scale(1.025);
+}
+
+.machineName {
+  border-top: 1px solid #e2e8f0;
+  padding: 1rem;
+  color: #172033;
+  font-size: 1rem;
+}
+
+@media (max-width: 900px) {
+  .galleryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .pageHero { min-height: 300px; }
+  .gallerySection { padding: 3rem 1rem 2rem; }
+  .galleryGrid { grid-template-columns: 1fr; }
+  .machineImage { height: 230px; }
+}
