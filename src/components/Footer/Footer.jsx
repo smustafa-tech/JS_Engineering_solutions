@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import {
   Instagram,
   Mail,
@@ -36,34 +37,39 @@ export default function Footer() {
               <h5 className={styles.footerHeading}>Quick Links</h5>
               <ul className={styles.footerList}>
                 <li>
-                  <a href="/" className={styles.footerLink}>
+                  <Link to="/" className={styles.footerLink}>
                     Home
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/about-us" className={styles.footerLink}>
+                  <Link to="/about-us" className={styles.footerLink}>
                     About Us
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/machinery" className={styles.footerLink}>
-                    Machinery & Designs
-                  </a>
+                  <Link to="/machinery" className={styles.footerLink}>
+                    Machinery
+                  </Link>
                 </li>
                 <li>
-                  <a href="/dies-gallery" className={styles.footerLink}>
+                  <Link to="/cad-cam-designs" className={styles.footerLink}>
+                    CAD-CAM Designs
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/dies-gallery" className={styles.footerLink}>
                     Products & Tooling
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/gallery" className={styles.footerLink}>
+                  <Link to="/gallery" className={styles.footerLink}>
                     Gallery
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/contact-us" className={styles.footerLink}>
+                  <Link to="/contact-us" className={styles.footerLink}>
                     Contact Us
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>

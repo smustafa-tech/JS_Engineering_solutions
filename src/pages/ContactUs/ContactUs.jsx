@@ -8,6 +8,18 @@ export default function ContactUs() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const subject = `Website enquiry from ${formData.get("name")}`;
+    const body = [
+      `Name: ${formData.get("name")}`,
+      `Phone: ${formData.get("phone")}`,
+      `Email: ${formData.get("email")}`,
+      `Service: ${formData.get("service") || "Not specified"}`,
+      "",
+      "Message:",
+      formData.get("message"),
+    ].join("\n");
+    window.location.href = `mailto:info@jsenggsolutions.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSubmitted(true);
   };
 
@@ -67,7 +79,7 @@ export default function ContactUs() {
             </label>
             <label>Message<textarea name="message" rows="5" placeholder="Tell us about your requirement" required /></label>
             <button type="submit" className={styles.submitButton}><Send size={18} /> Send Message</button>
-            {submitted && <p className={styles.successMessage}>Thank you! Your message is ready for our team.</p>}
+            {submitted && <p className={styles.successMessage}>Your email app should open with the enquiry ready to send. Please send it from your email app.</p>}
           </form>
         </div>
       </main>

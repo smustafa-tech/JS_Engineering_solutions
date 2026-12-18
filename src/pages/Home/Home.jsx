@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Award, Clock3, ShieldCheck, X } from "lucide-react";
+import { ArrowRight, Award, Clock3, ShieldCheck } from "lucide-react";
 import HeroCarousel from "../../components/HeroSection/HeroCarousel";
 import Footer from "../../components/Footer/Footer";
 import Sercices from "../../components/Features/Services/Services";
@@ -13,26 +13,6 @@ const machineImageModules = import.meta.glob("../../../general_assets/*.{jpeg,jp
 });
 
 export default function Home() {
-  const [selectedMachine, setSelectedMachine] = useState(null);
-  const hoverTimer = useRef(null);
-
-  useEffect(() => {
-    if (!selectedMachine) return undefined;
-    const closeOnEscape = (event) => {
-      if (event.key === "Escape") setSelectedMachine(null);
-    };
-    document.addEventListener("keydown", closeOnEscape);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", closeOnEscape);
-      document.body.style.overflow = "";
-    };
-  }, [selectedMachine]);
-
-  useEffect(() => () => {
-    if (hoverTimer.current) window.clearTimeout(hoverTimer.current);
-  }, []);
-
   const machineImages = Object.entries(machineImageModules)
     .sort(([pathA], [pathB]) => {
       const numberA = Number(pathA.match(/(\d+)\.jpeg$/)?.[1] ?? 999);
@@ -138,22 +118,12 @@ export default function Home() {
             <div className={styles.machineViewport}>
               <div className={styles.machineTrack}>
                 {infiniteMachineImages.map((image, index) => (
-                  <button
-                    type="button"
+                  <div
                     className={styles.machineCard}
                     key={`${image}-${index}`}
-                    aria-label={`View manufacturing machine ${index + 1} full size`}
-                    onMouseEnter={() => {
-                      if (hoverTimer.current) window.clearTimeout(hoverTimer.current);
-                      hoverTimer.current = window.setTimeout(() => setSelectedMachine(image), 450);
-                    }}
-                    onMouseLeave={() => {
-                      if (hoverTimer.current) window.clearTimeout(hoverTimer.current);
-                    }}
-                    onClick={() => setSelectedMachine(image)}
                   >
                     <img src={image} alt={`Manufacturing machine ${index + 1}`} />
-                  </button>
+                  </div>
                 ))}
               </div>
             </div>
@@ -195,26 +165,6 @@ export default function Home() {
           </Link>
         </section>
       </main>
-
-      {selectedMachine && (
-        <div
-          className={styles.machineModalBackdrop}
-          role="presentation"
-          onMouseDown={(event) => event.target === event.currentTarget && setSelectedMachine(null)}
-        >
-          <section className={styles.machineModal} role="dialog" aria-modal="true" aria-label="Full size machine image">
-            <button
-              type="button"
-              className={styles.machineModalClose}
-              onClick={() => setSelectedMachine(null)}
-              aria-label="Close full size image"
-            >
-              <X size={22} />
-            </button>
-            <img src={selectedMachine} alt="Full size manufacturing machine" />
-          </section>
-        </div>
-      )}
 
       <Footer />
     </div>

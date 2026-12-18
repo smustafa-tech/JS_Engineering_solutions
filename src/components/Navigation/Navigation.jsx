@@ -35,7 +35,7 @@ export default function Navigation() {
         <div className={styles.navContent}>
 
           {/* Logo */}
-          <Link to="/" className={styles.navBrandLink}>
+          <Link to="/" className={styles.navBrandLink} onClick={() => window.scrollTo(0, 0)}>
             <img src={logo} alt="JS Engineering Solutions" />
             <span className={styles.navBrandText}>
               <span>JS Engineering</span>
@@ -52,6 +52,7 @@ export default function Navigation() {
                 <Link
                   key={item.name}
                   to={item.href}
+                  onClick={() => window.scrollTo(0, 0)}
                   className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`}
                 >
                   <Icon size={15} />
@@ -81,7 +82,10 @@ export default function Navigation() {
                 <Link
                   key={item.name}
                   to={item.href}
-                  onClick={() => setIsOpen(false)}
+                  onClick={() => {
+                    setIsOpen(false);
+                    window.scrollTo(0, 0);
+                  }}
                   className={`${styles.mobileNavLink} ${isActive ? styles.mobileNavLinkActive : ""}`}
                 >
                   <Icon size={18} />

@@ -1,5 +1,5 @@
-import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import React, { useLayoutEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 // import './App.css'
 
 // Layouts & routes
@@ -12,9 +12,25 @@ import DiesGallery from "./pages/DiesGallery/DiesGallery";
 import Machinery from "./components/Features/Machinery&Dies/Machinery";
 import Designs from "./components/Features/Designs/Designs";
 import Gallery from "./pages/Gallery/Gallery";
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previousScrollBehavior;
+  }, [pathname]);
+
+  return null;
+}
+
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         {/* Public routes */}
         <Route element={<PublicLayout />}>
@@ -26,6 +42,7 @@ function App() {
           <Route path="/dies-gallery" element={<DiesGallery />} />
           <Route path="/gallery" element={<Gallery />} />
         </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );
