@@ -1,28 +1,11 @@
-import React, { useState } from "react";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import Footer from "../../components/Footer/Footer";
+import { siteConfig } from "../../config/site";
 import styles from "./ContactUs.module.css";
 
 export default function ContactUs() {
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const subject = `Website enquiry from ${formData.get("name")}`;
-    const body = [
-      `Name: ${formData.get("name")}`,
-      `Phone: ${formData.get("phone")}`,
-      `Email: ${formData.get("email")}`,
-      `Service: ${formData.get("service") || "Not specified"}`,
-      "",
-      "Message:",
-      formData.get("message"),
-    ].join("\n");
-    window.location.href = `mailto:info@jsenggsolutions.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSubmitted(true);
-  };
-
   return (
     <div className={styles.background}>
       <section className={styles.pageHero}>
@@ -36,8 +19,8 @@ export default function ContactUs() {
       <main className={styles.contactSection}>
         <div className={styles.headingWrap}>
           <span className={styles.eyebrow}>Get in touch</span>
-          <h1 className={styles.title}>Let&apos;s discuss your tooling requirements</h1>
-          <p className={styles.subtitle}>Share your project details and our team will contact you.</p>
+          <h2 className={styles.title}>Talk directly with our team</h2>
+          <p className={styles.subtitle}>For a structured business quotation request, use the dedicated enquiry form.</p>
         </div>
 
         <div className={styles.contactGrid}>
@@ -46,13 +29,13 @@ export default function ContactUs() {
             <p>We are ready to help with dies, moulds, patterns, castings, and engineering support.</p>
 
             <div className={styles.infoList}>
-              <a href="tel:+919960610379" className={styles.infoItem}>
+              <a href={`tel:${siteConfig.phoneDial}`} className={styles.infoItem}>
                 <span className={styles.iconBox}><Phone size={20} /></span>
-                <span><small>Phone</small><strong>+91 9960610379</strong></span>
+                <span><small>Phone</small><strong>{siteConfig.phoneDisplay}</strong></span>
               </a>
-              <a href="mailto:info@jsenggsolutions.com" className={styles.infoItem}>
+              <a href={`mailto:${siteConfig.email}`} className={styles.infoItem}>
                 <span className={styles.iconBox}><Mail size={20} /></span>
-                <span><small>Email</small><strong>info@jsenggsolutions.com</strong></span>
+                <span><small>Email</small><strong>{siteConfig.email}</strong></span>
               </a>
               <div className={styles.infoItem}>
                 <span className={styles.iconBox}><MapPin size={20} /></span>
@@ -61,26 +44,17 @@ export default function ContactUs() {
             </div>
           </aside>
 
-          <form className={styles.formCard} onSubmit={handleSubmit}>
-            <div className={styles.formRow}>
-              <label>Full Name<input name="name" type="text" placeholder="Your name" required /></label>
-              <label>Phone Number<input name="phone" type="tel" placeholder="+91 00000 00000" required /></label>
-            </div>
-            <label>Email Address<input name="email" type="email" placeholder="you@example.com" required /></label>
-            <label>Service Required
-              <select name="service" defaultValue="">
-                <option value="" disabled>Select a service</option>
-                <option>GDC Dies</option>
-                <option>LPDC Dies</option>
-                <option>Patterns</option>
-                <option>Castings</option>
-                <option>CAD/CAM Design</option>
-              </select>
-            </label>
-            <label>Message<textarea name="message" rows="5" placeholder="Tell us about your requirement" required /></label>
-            <button type="submit" className={styles.submitButton}><Send size={18} /> Send Message</button>
-            {submitted && <p className={styles.successMessage}>Your email app should open with the enquiry ready to send. Please send it from your email app.</p>}
-          </form>
+          <div className={styles.formCard}>
+            <h2>Request a quotation</h2>
+            <p>Include your company, preferred service and project details so we can direct your request appropriately.</p>
+            <Link to="/enquiry" className={styles.submitButton}>Open Enquiry Form <ArrowRight size={18} /></Link>
+            {siteConfig.mapQuery ? (
+              <div className={styles.mapFrameWrap}>
+                <iframe className={styles.mapFrame} title="JS Engineering Solutions location" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://maps.google.com/maps?q=${encodeURIComponent(siteConfig.mapQuery)}&z=${siteConfig.mapZoom}&hl=en&output=embed`} allowFullScreen />
+                <a className={styles.directionButton} href={`https://www.google.com/maps?q=${encodeURIComponent(siteConfig.mapQuery)}&z=${siteConfig.mapZoom}&hl=en`} target="_blank" rel="noopener noreferrer">Open map <MapPin size={16} /></a>
+              </div>
+            ) : <p className={styles.mapPending}>Map pin is pending a verified Google Maps location or confirmed address.</p>}
+          </div>
         </div>
       </main>
       <Footer />

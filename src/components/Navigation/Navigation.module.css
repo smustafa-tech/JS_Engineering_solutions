@@ -40,15 +40,15 @@
 
 .navBrandText {
   color: #fff;
-  font-size: 0.82rem;
+  font-size: 0.92rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .navBrandText span {
-  display: block;
+  display: inline;
   color: var(--color-accent);
-  font-size: 1rem;
+  font-size: inherit;
   font-weight: 900;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -61,15 +61,15 @@
   gap: 0.15rem;
 }
 
-@media (min-width: 768px) { .desktopNav { display: flex; } }
+@media (min-width: 1120px) { .desktopNav { display: flex; } }
 
 .navLink {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.55rem 0.85rem;
+  gap: 0.35rem;
+  padding: 0.55rem 0.65rem;
   border-radius: var(--radius-md);
-  font-size: 0.875rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.82);
   text-decoration: none;
@@ -110,7 +110,7 @@
 
 .mobileMenuButton:hover { background: rgba(245, 158, 11, 0.22); }
 
-@media (min-width: 768px) { .mobileMenuButton { display: none; } }
+@media (min-width: 1120px) { .mobileMenuButton { display: none; } }
 
 /* ── Mobile Menu ── */
 .mobileMenu {
@@ -119,7 +119,7 @@
   padding: 0.5rem 0 1rem;
 }
 
-@media (min-width: 768px) { .mobileMenu { display: none; } }
+@media (min-width: 1120px) { .mobileMenu { display: none; } }
 
 .mobileNavLink {
   display: flex;

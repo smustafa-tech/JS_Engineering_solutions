@@ -6,9 +6,9 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  X as XIcon,
 } from "lucide-react";
 import logo from "/sj_logo.png";
+import { siteConfig } from "../../config/site";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
@@ -51,11 +51,7 @@ export default function Footer() {
                     Machinery
                   </Link>
                 </li>
-                <li>
-                  <Link to="/cad-cam-designs" className={styles.footerLink}>
-                    CAD-CAM Designs
-                  </Link>
-                </li>
+                
                 <li>
                   <Link to="/dies-gallery" className={styles.footerLink}>
                     Products & Tooling
@@ -63,12 +59,15 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link to="/gallery" className={styles.footerLink}>
-                    Gallery
+                    Our Projects
                   </Link>
                 </li>
                 <li>
+                  <Link to="/enquiry" className={styles.footerLink}>Enquiry</Link>
+                </li>
+                <li>
                   <Link to="/contact-us" className={styles.footerLink}>
-                    Contact Us
+                    Contact
                   </Link>
                 </li>
               </ul>
@@ -78,22 +77,22 @@ export default function Footer() {
               <h5 className={styles.footerHeading}>Contact</h5>
               <div className={styles.contactList}>
                 <a
-                  href="mailto:info@jsenggsolutions.com"
+                  href={`mailto:${siteConfig.email}`}
                   className={styles.contactItem}
                 >
                   <span className={styles.contactIcon}>
                     <Mail />
                   </span>
-                  <span>info@jsenggsolutions.com</span>
+                  <span>{siteConfig.email}</span>
                 </a>
                 <a
-                  href="tel:+919960610379"
+                  href={`tel:${siteConfig.phoneDial}`}
                   className={styles.contactItem}
                 >
                   <span className={styles.contactIcon}>
                     <Phone />
                   </span>
-                  <span>+91 9960610379</span>
+                  <span>{siteConfig.phoneDisplay}</span>
                 </a>
                 <div className={styles.contactItem}>
                   <span className={styles.contactIcon}>
@@ -106,17 +105,11 @@ export default function Footer() {
               </div>
 
               <div className={styles.socialMediaLinks}>
+                {siteConfig.instagramUrl ? (
+                  <a href={siteConfig.instagramUrl} className={`${styles.socialMediaLink} ${styles.instagram}`} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram /></a>
+                ) : <span className={styles.contactItem} title="Add the confirmed Instagram profile URL in site configuration"><Instagram /> Instagram profile pending</span>}
                 <a
-                  href="https://www.instagram.com/"
-                  className={`${styles.socialMediaLink} ${styles.instagram}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                >
-                  <Instagram />
-                </a>
-                <a
-                  href="https://wa.me/919960610379"
+                  href={`https://wa.me/${siteConfig.whatsappNumber}`}
                   className={`${styles.socialMediaLink} ${styles.whatsapp}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -124,39 +117,16 @@ export default function Footer() {
                 >
                   <MessageCircle />
                 </a>
-                <a
-                  href="https://x.com/"
-                  className={`${styles.socialMediaLink} ${styles.xSocial}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="X"
-                >
-                  <XIcon />
-                </a>
               </div>
             </div>
 
-            <div className={styles.mapSection}>
+            {siteConfig.mapQuery && <div className={styles.mapSection}>
               <h5 className={styles.footerHeading}>Our Location</h5>
               <div className={styles.mapFrameWrap}>
-                <iframe
-                  className={styles.mapFrame}
-                  title="JS Engineering Solutions location"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  src="https://maps.google.com/maps?q=18.6414993%2C73.8239099&z=17&hl=en&output=embed"
-                  allowFullScreen
-                />
-                <a
-                  className={styles.directionButton}
-                  href="https://www.google.com/maps?q=18.6414993,73.8239099&z=17&hl=en"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Get Directions <MapPin size={16} />
-                </a>
+                <iframe className={styles.mapFrame} title="JS Engineering Solutions location" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://maps.google.com/maps?q=${encodeURIComponent(siteConfig.mapQuery)}&z=${siteConfig.mapZoom}&hl=en&output=embed`} allowFullScreen />
+                <a className={styles.directionButton} href={`https://www.google.com/maps?q=${encodeURIComponent(siteConfig.mapQuery)}&z=${siteConfig.mapZoom}&hl=en`} target="_blank" rel="noopener noreferrer">Get Directions <MapPin size={16} /></a>
               </div>
-            </div>
+            </div>}
           </div>
         </div>
 

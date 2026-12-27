@@ -1,28 +1,17 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Award, Clock3, ShieldCheck } from "lucide-react";
+import { ArrowRight, Award, Clock3, ShieldCheck, DraftingCompass, Factory, Gauge, Wrench } from "lucide-react";
 import HeroCarousel from "../../components/HeroSection/HeroCarousel";
 import Footer from "../../components/Footer/Footer";
-import Sercices from "../../components/Features/Services/Services";
 import styles from "./Home.module.css";
 
-const machineImageModules = import.meta.glob("../../../general_assets/*.{jpeg,jpg,png,webp}", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
+import vmcImage from "../../../assets/v-1588-1000x1000-pwitmwxj.webp";
+import millingImage from "../../../assets/horizontal milling machine-ayf7le4b.jpg";
+import latheImage from "../../../assets/lathe machine-chdbuszo.jpg";
+import pacmillImage from "../../../assets/pacmillingmachine-cjhxfzjm.jpg";
+import edmImage from "../../../assets/edm(sparkonix)-dhkpmdms.jpg";
 
 export default function Home() {
-  const machineImages = Object.entries(machineImageModules)
-    .sort(([pathA], [pathB]) => {
-      const numberA = Number(pathA.match(/(\d+)\.jpeg$/)?.[1] ?? 999);
-      const numberB = Number(pathB.match(/(\d+)\.jpeg$/)?.[1] ?? 999);
-      return numberA - numberB;
-    })
-    .map(([, image]) => image);
-
-  const infiniteMachineImages = [...machineImages, ...machineImages];
-
   const items = [
     { name: "LPDC Die – Cylinder Head", image: "/head_lamp_lpdc_1.png" },
     { name: "Alloy Wheel GDC Die", image: "/alloy_wheel_GDC_1.jpg" },
@@ -30,6 +19,28 @@ export default function Home() {
     { name: "Hook Dies", image: "/hook_dies_1.png" },
     { name: "Precision Castings", image: "/castings_1.png" },
     { name: "Heavy Castings (11 kg)", image: "/castings_wt_11_kg_1.png" },
+  ];
+
+  const services = [
+    { icon: DraftingCompass, title: "Tooling Design", text: "CAD/CAM workflows and component modeling." },
+    { icon: Wrench, title: "Die Manufacturing", text: "GDC, LPDC dies and pattern tooling." },
+    { icon: Factory, title: "Machining Support", text: "CNC, EDM, milling and turning support." },
+    { icon: Gauge, title: "Trials & Production", text: "Tool trials and production support." },
+  ];
+
+  const applications = [
+    "Cylinder heads and crankcases",
+    "Alloy wheels and housings",
+    "Manifolds and brackets",
+    "Tanks, frames and castings",
+  ];
+
+  const machines = [
+    { name: "VMC Machine", image: vmcImage, number: "01" },
+    { name: "Horizontal Milling", image: millingImage, number: "02" },
+    { name: "Lathe Machine", image: latheImage, number: "03" },
+    { name: "Pacmill / M1TR", image: pacmillImage, number: "04" },
+    { name: "EDM Machine", image: edmImage, number: "05" },
   ];
 
   return (
@@ -69,8 +80,8 @@ export default function Home() {
                 <span>Weeks lead time</span>
               </article>
               <article className={styles.statCard}>
-                <strong>100%</strong>
-                <span>End-to-end support</span>
+                <strong>End-to-end</strong>
+                <span>Design to production</span>
               </article>
               <article className={styles.statCard}>
                 <strong>GDC & LPDC</strong>
@@ -104,33 +115,60 @@ export default function Home() {
           </div>
         </section>
 
-        {machineImages.length > 0 && (
-          <section className={styles.machineSection}>
-            <div className={styles.sectionHeading}>
-              <div>
-                <span className={styles.eyebrow}>Our facilities</span>
-                <h2>Machines & manufacturing technology</h2>
-              </div>
-              <Link to="/machinery" className={styles.secondaryAction}>
-                View machinery <ArrowRight size={17} />
-              </Link>
+        <section className={styles.machineSection}>
+          <div className={styles.sectionHeading}>
+            <div>
+              <span className={styles.eyebrow}>Advanced manufacturing facilities</span>
+              <h2>Capabilities for accurate tooling and production</h2>
             </div>
-            <div className={styles.machineViewport}>
-              <div className={styles.machineTrack}>
-                {infiniteMachineImages.map((image, index) => (
-                  <div
-                    className={styles.machineCard}
-                    key={`${image}-${index}`}
-                  >
-                    <img src={image} alt={`Manufacturing machine ${index + 1}`} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
+            <Link to="/machinery" className={styles.secondaryAction}>
+              View machines &amp; equipment <ArrowRight size={17} />
+            </Link>
+          </div>
 
-        <Sercices />
+          <div className={styles.machineShowcase} aria-label="Manufacturing machines">
+            {machines.map((machine) => (
+              <Link to="/machinery" className={styles.machineCard} key={machine.name}>
+                <img src={machine.image} alt={machine.name} loading="lazy" />
+                <span className={styles.machineIndex}>{machine.number}</span>
+                <span className={styles.machineName}>{machine.name}<ArrowRight size={17} /></span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.servicesSection}>
+          <div className={styles.sectionHeading}>
+            <div>
+              <span className={styles.eyebrow}>Services &amp; Industries</span>
+              <h2>Integrated engineering support</h2>
+            </div>
+          </div>
+
+          <div className={styles.servicesGrid}>
+            {services.map((service, index) => {
+              const Icon = service.icon;
+              return (
+                <article className={styles.serviceCard} key={service.title}>
+                  <span className={styles.serviceNumber}>{String(index + 1).padStart(2, "0")}</span>
+                  <Icon size={24} />
+                  <h3>{service.title}</h3>
+                  <p>{service.text}</p>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className={styles.applicationsRow}>
+            <div>
+              <span className={styles.applicationsLabel}>Industries &amp; component areas</span>
+              <h3>Applications across our portfolio</h3>
+            </div>
+            <ul>
+              {applications.map((application) => <li key={application}>{application}</li>)}
+            </ul>
+          </div>
+        </section>
 
         <section className={styles.productSection}>
           <div className={styles.sectionHeading}>

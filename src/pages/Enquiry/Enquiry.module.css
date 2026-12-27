@@ -1,0 +1,6 @@
+.page { min-height: 100vh; background: var(--color-bg-page); }
+.hero { padding: clamp(2.5rem, 6vw, 4rem) max(1rem, calc((100% - 1180px) / 2)); color: #fff; background: linear-gradient(110deg, #10243a, #173d56); }
+.hero > span { color: #e6b353; font-size: .73rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.hero h1 { margin: .55rem 0; font-size: clamp(2.2rem, 5vw, 3.5rem); }
+.hero p { max-width: 720px; color: #d3deea; line-height: 1.7; }
+.main { width: min(1180px, calc(100% - 2rem)); margin: 0 auto; padding: 3rem 0 4.5rem; }

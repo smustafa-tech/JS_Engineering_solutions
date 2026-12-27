@@ -9,7 +9,7 @@ import {
   Menu,
   X,
   Images,
-  PenTool,
+  ClipboardList,
 } from "lucide-react";
 
 import styles from "./Navigation.module.css";
@@ -20,13 +20,13 @@ export default function Navigation() {
   const location = useLocation();
 
   const navigation = [
-    { name: "Home",             href: "/",              icon: Home },
-    { name: "Machinery",        href: "/machinery",     icon: Building2 },
-    { name: "CAD-CAM Designs",  href: "/cad-cam-designs", icon: PenTool },
+    { name: "Home", href: "/", icon: Home },
+    { name: "Machinery", href: "/machinery", icon: Building2 },
     { name: "Products & Tooling", href: "/dies-gallery", icon: Wallet },
-    { name: "About Us",         href: "/about-us",      icon: UsersRound },
-    { name: "Gallery",          href: "/gallery",       icon: Images },
-    { name: "Contact Us",       href: "/contact-us",    icon: UserCircle2 },
+    { name: "About Us", href: "/about-us", icon: UsersRound },
+    { name: "Our Projects", href: "/gallery", icon: Images },
+    { name: "Enquiry", href: "/enquiry", icon: ClipboardList },
+    { name: "Contact", href: "/contact-us", icon: UserCircle2 },
   ];
 
   return (
@@ -38,8 +38,7 @@ export default function Navigation() {
           <Link to="/" className={styles.navBrandLink} onClick={() => window.scrollTo(0, 0)}>
             <img src={logo} alt="JS Engineering Solutions" />
             <span className={styles.navBrandText}>
-              <span>JS Engineering</span>
-              Solutions
+              <span>JS Engineering Solutions</span>
             </span>
           </Link>
 

@@ -42,7 +42,7 @@ export default function AboutUs() {
     {
       icon: TrendingUp,
       title: "Efficient & Reliable Delivery",
-      text: "Organized project execution and transparent communication help us maintain dependable timelines ranging from 3 to 15 weeks.",
+      text: "Organized project execution and transparent communication support delivery timelines of 3–12 weeks.",
     },
     {
       icon: Users,
@@ -120,7 +120,7 @@ export default function AboutUs() {
         <section className={styles.statsSection}>
           <div><strong>20+</strong><span>Years of experience</span></div>
           <div><strong>GDC / LPDC</strong><span>Specialist tooling</span></div>
-          <div><strong>3–15</strong><span>Week project delivery</span></div>
+          <div><strong>3–12</strong><span>Week project delivery</span></div>
           <div><strong>End-to-End</strong><span>Design to production</span></div>
         </section>
 

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import styles from "./HeroCarousel.module.css";
 
@@ -7,31 +8,26 @@ const slides = [
     id: 1,
     title: "Alloy Wheel GDC",
     image1: "/alloy_wheel_4W_GDC_2.png",
-    image2: "/alloy_wheel_GDC_1.jpg",
   },
   {
     id: 2,
     title: "Castings",
     image1: "/castings_1.png",
-    image2: "/castings_2.png",
   },
   {
     id: 3,
     title: "Castings WT 11kg",
     image1: "/castings_wt_11_kg_1.png",
-    image2: "/castings_wt_11_kg_2.png",
   },
   {
     id: 4,
     title: "Head Lamp LPDC",
     image1: "/head_lamp_lpdc_1.png",
-    image2: "/head_lamp_lpdc_2.png",
   },
   {
     id: 5,
     title: "Hook Dies",
     image1: "/hook_dies_1.png",
-    image2: "/hook_dies_2.png",
   },
 ];
 
@@ -56,54 +52,43 @@ export default function HeroCarousel() {
 
   return (
     <div className={styles.carouselWrapper}>
-      {/* Pattern Layer */}
-      <div className={styles.patternLayer}></div>
-
-      {/* Title Label */}
-      <div className={styles.labelWrapper}>
-        <div className={styles.label}>
-          {slides[currentSlide].title.toUpperCase()}
+      <div className={styles.heroCopy}>
+        <span className={styles.eyebrow}>JS Engineering Solutions · Pune</span>
+        <p className={styles.slideLabel}>{slides[currentSlide].title}</p>
+        <h1>Tooling precision for production confidence.</h1>
+        <p className={styles.description}>GDC &amp; LPDC dies, patterns, castings and machining support—from project planning through trials and production approval.</p>
+        <div className={styles.actions}>
+          <Link to="/enquiry" className={styles.primaryAction}>Request a quotation</Link>
+          <Link to="/dies-gallery" className={styles.secondaryAction}>Explore products</Link>
+        </div>
+        <div className={styles.dotsWrapper} aria-label="Featured project slides">
+          {slides.map((slide, index) => (
+            <button
+              key={slide.id}
+              type="button"
+              aria-label={`Show ${slide.title}`}
+              aria-pressed={index === currentSlide}
+              onClick={() => setCurrentSlide(index)}
+              className={`${styles.dot} ${index === currentSlide ? styles.dotActive : ""}`}
+            />
+          ))}
         </div>
       </div>
-
-      {/* Slides */}
-      <div className={styles.slidesWrapper}>
+      <div className={styles.slidesWrapper} aria-live="polite">
         {slides.map((slide, index) => (
-          <div
+          <img
             key={slide.id}
-            className={`${styles.slide} ${
-              index === currentSlide ? styles.active : ""
-            }`}
-          >
-            <img
-              src={slide.image1}
-              alt={slide.title}
-              className={styles.image}
-            />
-            <img
-              src={slide.image2}
-              alt={slide.title}
-              className={styles.image}
-            />
-          </div>
-        ))}
-      </div>
-
-      {/* Navigation Dots */}
-      <div className={styles.dotsWrapper}>
-        {slides.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentSlide(index)}
-            className={`${styles.dot} ${
-              index === currentSlide ? styles.dotActive : ""
-            }`}
+            src={slide.image1}
+            alt={slide.title}
+            className={`${styles.image} ${index === currentSlide ? styles.imageActive : ""}`}
+            loading={index === 0 ? "eager" : "lazy"}
+            aria-hidden={index !== currentSlide}
           />
         ))}
       </div>
-
-      {/* Arrows */}
       <button
+        type="button"
+        aria-label="Previous featured project"
         onClick={prevSlide}
         className={`${styles.arrow} ${styles.leftArrow}`}
       >
@@ -111,6 +96,8 @@ export default function HeroCarousel() {
       </button>
 
       <button
+        type="button"
+        aria-label="Next featured project"
         onClick={nextSlide}
         className={`${styles.arrow} ${styles.rightArrow}`}
       >
